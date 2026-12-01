@@ -1,4 +1,4 @@
-﻿// MENTORO — shared interactivity
+// MENTORO — shared interactivity
 
 document.addEventListener('DOMContentLoaded', function () {
 

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mentoro-med.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/students</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/students"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/students"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/students"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/physicians</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/physicians"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/physicians"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/physicians"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/about"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/ar/students</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/students"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/students"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/students"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/ar/physicians</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/physicians"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/physicians"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/physicians"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/ar/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://mentoro-med.vercel.app/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/about"/>
+  </url>
+</urlset>
