@@ -1,23 +1,9 @@
-# MENTORO — static website
+# MENTORO — public site
 
-MENTORO is a static HTML/CSS/JS website for a medical clinical mentorship platform. The public website is deployed to Vercel with GitHub-connected automatic deployments.
+Single-page static site for mentoro, deployed to Vercel from this repository (`mentoro-med.vercel.app`).
 
-## Application flow
+- `index.html` — the whole site (hero, what you do, how it works, mentors, embedded application form).
+- `styles.css`, `app.js` — styles and behaviour. `app.js` holds `ENDPOINT`, the Google Apps Script web app URL the form posts to; it appends each submission to the mentoro submissions Google Sheet.
+- Old page URLs (`/students`, `/physicians`, `/how-it-works`, `/about`, `/ar`) redirect to the single page via `vercel.json`.
 
-Student and physician applications are handled through the existing Google Forms linked throughout the site. The website does not contain a custom application backend or admin dashboard.
-
-## Local development
-
-No build step is required. Open the project in VS Code and preview the HTML files locally.
-
-## Deployment
-
-The repository is connected to Vercel. Commit and push changes to deploy:
-
-```bash
-git add .
-git commit -m "Describe the change"
-git push
-```
-
-`vercel.json` enables clean URLs such as `/students`, `/physicians`, `/how-it-works`, and `/about`.
+No build step. Push to the default branch and Vercel deploys.

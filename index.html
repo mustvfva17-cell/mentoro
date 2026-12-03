@@ -1,258 +1,345 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>mentoro — Connect. Observe. Learn.</title>
-<meta content="mentoro connects Egyptian medical Trainees, interns, and junior doctors with experienced physicians for structured clinical mentorship, shadowing, and specialty exploration." name="description"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mentoro — إرشاد سريري في مصر</title>
+<meta name="description" content="mentoro منصة إرشاد سريري تربط طلاب الطب وأطباء الامتياز والأطباء في بداية مسيرتهم بأطباء ممارسين لتجربة سريرية حقيقية في التخصص الذي يفكرون فيه.">
 <link rel="canonical" href="https://mentoro-med.vercel.app/">
-<link rel="alternate" hreflang="en" href="https://mentoro-med.vercel.app/">
-<link rel="alternate" hreflang="ar" href="https://mentoro-med.vercel.app/ar/">
-<link rel="alternate" hreflang="x-default" href="https://mentoro-med.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mentoro">
-<meta property="og:title" content="mentoro — Connect. Observe. Learn.">
-<meta property="og:description" content="Clinical mentorship, real-world exposure, and specialty exploration with experienced physicians in Egypt.">
+<meta property="og:title" content="mentoro — تواصل. راقب. تعلّم.">
+<meta property="og:description" content="إرشاد سريري حقيقي مع أطباء ممارسين في مصر.">
 <meta property="og:url" content="https://mentoro-med.vercel.app/">
 <meta property="og:image" content="https://mentoro-med.vercel.app/assets/mentoro-approved-lockup.png">
-<meta property="og:image:alt" content="mentoro — Connect. Observe. Learn.">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="mentoro — Connect. Observe. Learn.">
-<meta name="twitter:description" content="Clinical mentorship, real-world exposure, and specialty exploration with experienced physicians in Egypt.">
-<meta name="twitter:image" content="https://mentoro-med.vercel.app/assets/mentoro-approved-lockup.png">
-<meta name="theme-color" content="#071B35">
-
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css" rel="stylesheet"/>
-<link href="assets/mentoro-favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
-<link href="assets/mentoro-favicon-180.png" rel="apple-touch-icon" sizes="180x180"/>
-<link href="bilingual-demo.css" rel="stylesheet"/>
+<meta name="theme-color" content="#101E36">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/mentoro-favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/mentoro-favicon-180.png" sizes="180x180">
 </head>
-<body class="home-page">
-<header class="nav">
-<div class="nav-inner">
-<a class="brand" href="index.html"><img alt="mentoro" class="brand-lockup" src="assets/mentoro-approved-lockup.png"/></a>
-<nav class="nav-links">
-<a href="index.html">Home</a>
-<a href="students.html">For Trainees</a>
-<a href="physicians.html">For Physicians</a>
-<a href="how-it-works.html">How It Works</a>
-<a href="about.html">About Us</a>
-</nav>
-<div class="nav-actions"><a class="lang-switch" href="ar/index.html" aria-label="Switch to Arabic">ع</a>
-<a class="btn btn-outline" href="https://mentoro-trainee.zite.so/" rel="noopener" target="_blank">Join as a Trainee</a>
-<a class="btn btn-primary" href="https://mentor-form.zite.so/" rel="noopener" target="_blank">Become a Mentor</a>
-<button aria-expanded="false" aria-label="Open menu" class="nav-toggle">
-<span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
-</button>
-</div>
-</div>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/" aria-label="mentoro">
+      <img src="assets/mentoro-approved-lockup.png" alt="mentoro" width="132" height="34">
+    </a>
+    <div class="topbar-actions">
+      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+      <a class="btn btn-primary btn-sm" href="#apply" data-i18n="nav.cta">قدّم الآن</a>
+    </div>
+  </div>
 </header>
-<div class="mobile-menu">
-<a href="index.html">Home</a>
-<a href="students.html">For Trainees</a>
-<a href="physicians.html">For Physicians</a>
-<a href="how-it-works.html">How It Works</a>
-<a href="about.html">About Us</a>
-<a class="lang-switch" href="ar/index.html" aria-label="Switch to Arabic">ع</a><div class="cta-row">
-<a class="btn btn-outline btn-block" href="https://mentoro-trainee.zite.so/" rel="noopener" target="_blank">Join as a Trainee</a>
-<a class="btn btn-primary btn-block" href="https://mentor-form.zite.so/" rel="noopener" target="_blank">Become a Mentor</a>
-</div>
-</div>
+
 <main>
-<!-- HERO -->
-<section class="hero">
-<div class="hero-inner">
-<div class="hero-content">
-<span class="eyebrow fade-up">Clinical mentorship, built for Egypt</span>
-<h1 class="hero-title fade-up" style="animation-delay:0.1s">Connect. Observe. Learn.</h1>
-<p class="hero-subtitle fade-up" style="animation-delay:0.2s">Meaningful clinical exposure and mentorship from experienced physicians.</p>
-<p class="hero-lede fade-up" style="animation-delay:0.3s">Explore specialties, learn directly from experienced doctors, and gain a clearer understanding of the clinical world beyond the classroom.</p>
-<div class="cta-row hero-actions fade-up" style="animation-delay:0.4s">
-<a class="btn btn-primary btn-lg" href="https://mentoro-trainee.zite.so/" rel="noopener" target="_blank">Join as a Trainee</a>
-<a class="btn btn-outline btn-lg" href="https://mentor-form.zite.so/" rel="noopener" target="_blank">Become a Mentor</a>
-</div>
-<div aria-label="mentoro audience" class="hero-trust-row fade-up" style="animation-delay:0.5s">
-<span>Medical Trainees</span>
-<i aria-hidden="true"></i>
-<span>Interns</span>
-<i aria-hidden="true"></i>
-<span>Junior Doctors</span>
-</div>
-</div>
-<div aria-hidden="true" class="pulse-wrap">
-<svg class="pulse-svg" preserveaspectratio="none" viewbox="0 0 1200 220">
-<defs>
-<lineargradient id="pulseGradient" x1="0" x2="1" y1="0" y2="0">
-<stop offset="0%" stop-color="#B9C3D2"></stop>
-<stop offset="45%" stop-color="#5B6472"></stop>
-<stop offset="75%" stop-color="#A92332"></stop>
-<stop offset="100%" stop-color="#A92332"></stop>
-</lineargradient>
-</defs>
-<path class="pulse-line" d="M0,130 L28,130 L42,100 L56,160 L70,70 L84,180 L98,130 L140,130 L156,112 L172,148 L188,90 L204,168 L220,130 L266,130 L282,118 L298,142 L314,130 L360,130 L380,124 L400,136 L420,130 C480,130 520,108 580,102 C650,95 700,78 780,70 C860,62 940,52 1020,38 C1080,28 1130,20 1180,16"></path>
-<g transform="translate(1180,16)">
-<circle class="pulse-dot-ring" r="10"></circle>
-<circle class="pulse-dot" r="4.5"></circle>
-</g>
-</svg>
-</div>
-</div>
-</section>
-<!-- HOW IT WORKS -->
-<section class="section home-how-it-works">
-<div class="container">
-<div class="section-head home-how-head">
-<span class="eyebrow">How it works</span>
-<h2 class="section-title">A simple path from interest to experience.</h2>
-<p class="section-subtitle">mentoro makes the first step toward clinical mentorship clearer — from choosing what you want to explore to learning directly from a physician.</p>
-</div>
-<div aria-label="How mentoro works" class="home-steps">
-<article class="home-step">
-<div class="home-step-top">
-<span class="home-step-number">01</span>
-<span class="home-step-label">Start with an interest</span>
-</div>
-<h3>Choose</h3>
-<p>Explore specialties and find mentors aligned with the areas you want to understand better.</p>
-</article>
-<article class="home-step">
-<div class="home-step-top">
-<span class="home-step-number">02</span>
-<span class="home-step-label">Make the connection</span>
-</div>
-<h3>Connect</h3>
-<p>Request a mentorship experience that fits your goals and availability.</p>
-</article>
-<article class="home-step">
-<div class="home-step-top">
-<span class="home-step-number">03</span>
-<span class="home-step-label">Learn from practice</span>
-</div>
-<h3>Learn</h3>
-<p>Gain real-world clinical exposure, ask questions, observe clinical practice, and learn from experience.</p>
-</article>
-</div>
-</div>
-</section>
-<!-- CURRENT MENTORS PREVIEW -->
-<section class="section home-mentors-preview" id="home-mentors">
-<div class="container">
-<div class="home-mentors-head">
-<div class="section-head">
-<span class="eyebrow">Meet the mentors</span>
-<h2 class="section-title">Meet some of the physicians featured on mentoro.</h2>
-<p class="section-subtitle">Real experience. Personal guidance. A clearer path forward.</p>
-</div>
-<a class="home-mentors-link" href="how-it-works.html#profiles">View all mentor profiles →</a>
-</div>
-<div class="mentor-carousel-shell">
-<div class="mentor-carousel-controls" aria-label="Mentor carousel controls">
-<button class="mentor-carousel-arrow mentor-carousel-prev" type="button" aria-label="Previous mentors" data-carousel-target="home-mentor-preview-grid">‹</button>
-<button class="mentor-carousel-arrow mentor-carousel-next" type="button" aria-label="Next mentors" data-carousel-target="home-mentor-preview-grid">›</button>
-</div><div class="home-mentor-preview-grid">
-<article class="home-mentor-preview-card">
-<div class="home-mentor-preview-photo">
-<img alt="Dr. Ahmed Ezzat El Gharib" src="assets/mentors/ahmed-ezzat.jpg"/>
-</div>
-<div class="home-mentor-preview-body">
-<span class="home-mentor-preview-specialty">General Surgery</span>
-<h3>Dr. Ahmed Ezzat El Gharib</h3>
-<p><strong>Consultant in Bariatric &amp; Endoscopic Surgery</strong> &middot; Lecturer of General Surgery, Mansoura Faculty of Medicine &middot; Member, Royal College of Surgeons of England</p>
-<a href="how-it-works.html#profiles">View profile</a>
-</div>
-</article>
-<article class="home-mentor-preview-card">
-<div class="home-mentor-preview-photo">
-<img alt="Dr. Abo Zeid Khodair" src="assets/mentors/abo-zeid-home.jpg"/>
-</div>
-<div class="home-mentor-preview-body">
-<span class="home-mentor-preview-specialty">Neurology</span>
-<h3>Dr. Abo Zeid Khodair</h3>
-<p><strong>Professor &amp; Head of Neurology Departments</strong>, Faculty of Medicine &middot; Founder of the Royal Center for Stroke &amp; Brain Hemorrhage</p>
-<a href="how-it-works.html#profiles">View profile</a>
-</div>
-</article>
-<article class="home-mentor-preview-card"><div class="home-mentor-preview-photo"><img alt="Dr. Emad Abdullah" src="assets/mentors/emad-abdullah.jpg"/></div><div class="home-mentor-preview-body"><span class="home-mentor-preview-specialty">General Surgery</span><h3>Dr. Emad Abdullah</h3><p><strong>Professor of General Surgery and Endoscopy</strong> &middot; Mansoura Faculty of Medicine</p><a href="how-it-works.html#profiles">View profile</a></div></article>
 
-<article class="home-mentor-preview-card">
-<div class="home-mentor-preview-photo"><img alt="Dr. Moheb Magdy" src="assets/mentors/moheb-magdy-morris.jpg"/></div>
-<div class="home-mentor-preview-body"><span class="home-mentor-preview-specialty">Cardiology</span><h3>Dr. Moheb Magdy</h3><p><strong>Professor of Cardiology and Cardiovascular Diseases</strong> &middot; Mansoura University</p><a href="how-it-works.html#profiles">View profile</a></div>
-</article>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">إرشاد سريري في مصر</p>
+      <h1 class="hero-title" data-i18n="hero.title">تواصل. راقب. تعلّم.</h1>
+      <p class="hero-lede" data-i18n="hero.lede">منصة تجمع طلاب الطب وأطباء الامتياز والأطباء في بداية مسيرتهم مع أطباء ممارسين، لتجربة سريرية حقيقية في التخصص الذي تفكر فيه.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apply" data-i18n="hero.cta">قدّم كمتدرب</a>
+        <a class="btn btn-ghost" href="#mentors" data-i18n="hero.cta2">تعرّف على المرشدين</a>
+      </div>
+      <ul class="chips" aria-label="mentoro audience">
+        <li data-i18n="hero.chip1">طلاب الطب</li>
+        <li data-i18n="hero.chip2">أطباء الامتياز</li>
+        <li data-i18n="hero.chip3">أطباء في بداية المسار</li>
+      </ul>
+    </div>
+  </section>
 
-<article class="home-mentor-preview-card">
-<div class="home-mentor-preview-photo">
-<img alt="Dr. Sherif Refaat" src="assets/mentors/sherif-refat.jpeg"/>
-</div>
-<div class="home-mentor-preview-body">
-<span class="home-mentor-preview-specialty">Oncology Medicine</span>
-<h3>Dr. Sherif Refaat</h3>
-<p><strong>Consultant &amp; Assistant Professor of Medical Oncology, Hematology &amp; Bone Marrow Transplantation</strong> &middot; Oncology Center, Mansoura University</p>
-<a href="how-it-works.html#profiles">View profile</a>
-</div>
-</article>
-</div></div>
+  <section class="section" id="what">
+    <div class="wrap">
+      <h2 class="section-title" data-i18n="what.title">إيه اللي هتعمله فعليًا</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3 data-i18n="what.c1t">تراقب العمل السريري</h3>
+          <p data-i18n="what.c1b">تشوف العيادة وهي شغالة، وإزاي الطبيب بيتعامل مع الحالة من أول الكلام لحد القرار.</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3 data-i18n="what.c2t">تناقش الحالات</h3>
+          <p data-i18n="what.c2b">تسأل، وتفهم إزاي الطبيب بيوصل للقرار، وإيه اللي فرق في الحالة.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3 data-i18n="what.c3t">تفهم التخصص من جوّه</h3>
+          <p data-i18n="what.c3b">تشوف يوم الطبيب على الحقيقة قبل ما تختار تخصصك.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-</section>
-<!-- FINAL CTA -->
-<section class="section section-tight-top home-final-cta" style="padding-bottom: var(--section-py);">
-<div class="container">
-<div class="cta-band home-cta-band">
-<div class="cta-band-inner">
-<h2>Your next mentor might be closer than you think.</h2>
-<p>Whether you're exploring your first specialty or looking for your next step, start by meeting someone who has already been there.</p>
-<div class="cta-row">
-<a class="btn btn-primary btn-lg" href="https://mentoro-trainee.zite.so/" rel="noopener" target="_blank">Join as a Trainee</a>
-<a class="btn btn-outline btn-lg on-dark" href="https://mentor-form.zite.so/" rel="noopener" target="_blank">Become a Mentor</a>
-</div>
-</div>
-</div>
-</div>
-</section>
+  <section class="section section-alt" id="how">
+    <div class="wrap">
+      <h2 class="section-title" data-i18n="how.title">إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <h3 data-i18n="how.s1t">اختار تخصصك</h3>
+          <p data-i18n="how.s1b">قولنا التخصص اللي عايز تشوفه والمنطقة اللي تناسبك.</p>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h3 data-i18n="how.s2t">ابعت الطلب</h3>
+          <p data-i18n="how.s2b">فورم قصير: بياناتك ومرحلتك والتخصص.</p>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h3 data-i18n="how.s3t">إحنا نوصلك</h3>
+          <p data-i18n="how.s3b">نراجع طلبك ونكلمك على واتساب بالتفاصيل والتكلفة والموعد.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="mentors">
+    <div class="wrap">
+      <h2 class="section-title" data-i18n="mentors.title">مرشدون من طب المنصورة</h2>
+      <p class="section-sub" data-i18n="mentors.sub">وجود ملف الطبيب هنا لا يعني أنه متاح الآن — التنسيق يتم مع كل طلب على حدة.</p>
+      <div class="mentors">
+        <article class="mentor">
+          <img src="assets/mentors/ahmed-ezzat.jpg" alt="د. أحمد عزت الغريب" loading="lazy">
+          <div class="mentor-body">
+            <span class="tag" data-i18n="spec.gensurg">الجراحة العامة</span>
+            <h3 data-i18n="m1.name">د. أحمد عزت الغريب</h3>
+            <p data-i18n="m1.role">استشاري جراحات السمنة والمناظير، مدرس الجراحة العامة — طب المنصورة</p>
+          </div>
+        </article>
+        <article class="mentor">
+          <img src="assets/mentors/abo-zeid-khodair.jpg" alt="د. أبو زيد خضر" loading="lazy">
+          <div class="mentor-body">
+            <span class="tag" data-i18n="spec.neuro">المخ والأعصاب</span>
+            <h3 data-i18n="m2.name">د. أبو زيد خضر</h3>
+            <p data-i18n="m2.role">أستاذ ورئيس أقسام المخ والأعصاب، مؤسس المركز الملكي لجلطات ونزيف المخ</p>
+          </div>
+        </article>
+        <article class="mentor">
+          <img src="assets/mentors/emad-abdullah.jpg" alt="د. عماد عبدالله" loading="lazy">
+          <div class="mentor-body">
+            <span class="tag" data-i18n="spec.gensurg">الجراحة العامة</span>
+            <h3 data-i18n="m3.name">د. عماد عبدالله</h3>
+            <p data-i18n="m3.role">أستاذ الجراحة العامة والمناظير — طب المنصورة</p>
+          </div>
+        </article>
+        <article class="mentor">
+          <img src="assets/mentors/moheb-magdy-morris.jpg" alt="د. محب مجدي موريس" loading="lazy">
+          <div class="mentor-body">
+            <span class="tag" data-i18n="spec.cardio">القلب</span>
+            <h3 data-i18n="m4.name">د. محب مجدي موريس</h3>
+            <p data-i18n="m4.role">أستاذ أمراض القلب والأوعية الدموية — جامعة المنصورة</p>
+          </div>
+        </article>
+        <article class="mentor">
+          <img src="assets/mentors/sherif-refat.jpeg" alt="د. شريف رفعت" loading="lazy">
+          <div class="mentor-body">
+            <span class="tag" data-i18n="spec.onco">الأورام</span>
+            <h3 data-i18n="m5.name">د. شريف رفعت</h3>
+            <p data-i18n="m5.role">استشاري وأستاذ مساعد طب الأورام وأمراض الدم وزرع النخاع — مركز الأورام، جامعة المنصورة</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-apply" id="apply">
+    <div class="wrap">
+      <div class="apply-card">
+        <h2 class="section-title" data-i18n="apply.title">قدّم في دقيقة</h2>
+        <p class="section-sub" data-i18n="apply.sub">اختار متدرب أو طبيب، وابعت بياناتك. بنرد عليك على واتساب.</p>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-form="trainee" data-i18n="apply.tabTrainee">أنا متدرب</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-form="mentor" data-i18n="apply.tabMentor">أنا طبيب</button>
+        </div>
+
+        <form id="form-trainee" class="form" novalidate>
+          <div class="field">
+            <label for="t-name" data-i18n="f.name">الاسم الكامل</label>
+            <input id="t-name" name="name" type="text" autocomplete="name" required data-i18n-ph="f.namePh" placeholder="الاسم الثلاثي">
+          </div>
+          <div class="field">
+            <label for="t-phone" data-i18n="f.phone">رقم الموبايل (واتساب)</label>
+            <input id="t-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" required placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="t-email" data-i18n="f.email">الإيميل</label>
+            <input id="t-email" name="email" type="email" autocomplete="email" dir="ltr" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="t-university" data-i18n="f.university">الجامعة / الكلية</label>
+            <input id="t-university" name="university" type="text" required data-i18n-ph="f.universityPh" placeholder="مثال: طب المنصورة">
+          </div>
+          <div class="field">
+            <label for="t-stage" data-i18n="f.stage">مرحلتك</label>
+            <select id="t-stage" name="stage" required>
+              <option value="" data-i18n="f.choose">اختر</option>
+              <option value="student" data-i18n="stage.student">طالب طب</option>
+              <option value="intern" data-i18n="stage.intern">طبيب امتياز</option>
+              <option value="gp" data-i18n="stage.gp">طبيب عام</option>
+              <option value="resident" data-i18n="stage.resident">نائب (مقيم)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t-specialty" data-i18n="f.specialty">التخصص اللي عايز تشوفه</label>
+            <select id="t-specialty" name="specialty" required>
+              <option value="" data-i18n="f.choose">اختر</option>
+              <option value="general-surgery" data-i18n="spec.gensurg">الجراحة العامة</option>
+              <option value="laparoscopic" data-i18n="spec.lap">جراحة المناظير</option>
+              <option value="orthopedics" data-i18n="spec.ortho">جراحة العظام</option>
+              <option value="neurosurgery" data-i18n="spec.nsurg">جراحة المخ والأعصاب</option>
+              <option value="cardiothoracic" data-i18n="spec.cts">جراحة القلب والصدر</option>
+              <option value="plastic" data-i18n="spec.plastic">جراحة التجميل</option>
+              <option value="urology" data-i18n="spec.uro">جراحة المسالك</option>
+              <option value="ent" data-i18n="spec.ent">الأنف والأذن والحنجرة</option>
+              <option value="ophthalmology" data-i18n="spec.oph">طب العيون</option>
+              <option value="obgyn" data-i18n="spec.obgyn">النساء والتوليد</option>
+              <option value="internal" data-i18n="spec.internal">الباطنة العامة</option>
+              <option value="cardiology" data-i18n="spec.cardio">القلب</option>
+              <option value="gastro" data-i18n="spec.gastro">الجهاز الهضمي والكبد</option>
+              <option value="chest" data-i18n="spec.chest">الصدر</option>
+              <option value="nephrology" data-i18n="spec.nephro">الكلى</option>
+              <option value="endocrine" data-i18n="spec.endo">الغدد الصماء والسكر</option>
+              <option value="rheumatology" data-i18n="spec.rheum">الروماتيزم والمناعة</option>
+              <option value="hematology" data-i18n="spec.hema">الدم</option>
+              <option value="oncology" data-i18n="spec.onco">الأورام</option>
+              <option value="neurology" data-i18n="spec.neuro">المخ والأعصاب</option>
+              <option value="psychiatry" data-i18n="spec.psych">الطب النفسي</option>
+              <option value="pediatrics" data-i18n="spec.peds">الأطفال</option>
+              <option value="neonatology" data-i18n="spec.neon">حديثي الولادة</option>
+              <option value="anesthesia" data-i18n="spec.anesth">التخدير والرعاية المركزة</option>
+              <option value="emergency" data-i18n="spec.emerg">الطوارئ</option>
+              <option value="family" data-i18n="spec.family">طب الأسرة</option>
+              <option value="dermatology" data-i18n="spec.derm">الجلدية</option>
+              <option value="other" data-i18n="f.other">أخرى</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t-governorate" data-i18n="f.governorate">المحافظة</label>
+            <select id="t-governorate" name="governorate" required>
+              <option value="" data-i18n="f.choose">اختر</option>
+              <option value="cairo" data-i18n="gov.cairo">القاهرة</option>
+              <option value="giza" data-i18n="gov.giza">الجيزة</option>
+              <option value="alexandria" data-i18n="gov.alex">الإسكندرية</option>
+              <option value="dakahlia" data-i18n="gov.dakahlia">الدقهلية</option>
+              <option value="sharqia" data-i18n="gov.sharqia">الشرقية</option>
+              <option value="qalyubia" data-i18n="gov.qalyubia">القليوبية</option>
+              <option value="kafrelsheikh" data-i18n="gov.kfs">كفر الشيخ</option>
+              <option value="gharbia" data-i18n="gov.gharbia">الغربية</option>
+              <option value="monufia" data-i18n="gov.monufia">المنوفية</option>
+              <option value="beheira" data-i18n="gov.beheira">البحيرة</option>
+              <option value="ismailia" data-i18n="gov.ismailia">الإسماعيلية</option>
+              <option value="portsaid" data-i18n="gov.portsaid">بورسعيد</option>
+              <option value="suez" data-i18n="gov.suez">السويس</option>
+              <option value="damietta" data-i18n="gov.damietta">دمياط</option>
+              <option value="north-sinai" data-i18n="gov.nsinai">شمال سيناء</option>
+              <option value="south-sinai" data-i18n="gov.ssinai">جنوب سيناء</option>
+              <option value="benisuef" data-i18n="gov.benisuef">بني سويف</option>
+              <option value="fayoum" data-i18n="gov.fayoum">الفيوم</option>
+              <option value="minya" data-i18n="gov.minya">المنيا</option>
+              <option value="assiut" data-i18n="gov.assiut">أسيوط</option>
+              <option value="sohag" data-i18n="gov.sohag">سوهاج</option>
+              <option value="qena" data-i18n="gov.qena">قنا</option>
+              <option value="luxor" data-i18n="gov.luxor">الأقصر</option>
+              <option value="aswan" data-i18n="gov.aswan">أسوان</option>
+              <option value="redsea" data-i18n="gov.redsea">البحر الأحمر</option>
+              <option value="newvalley" data-i18n="gov.newvalley">الوادي الجديد</option>
+              <option value="matrouh" data-i18n="gov.matrouh">مطروح</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="t-notes" data-i18n="f.notes">ملاحظات (اختياري)</label>
+            <textarea id="t-notes" name="notes" rows="3" data-i18n-ph="f.notesPh" placeholder="أي حاجة تحب تقولها"></textarea>
+          </div>
+          <input type="hidden" name="type" value="trainee">
+          <input type="hidden" name="lang" value="ar">
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="f.submit">ابعت الطلب</button>
+            <p class="form-note" data-i18n="f.note">بنتواصل معاك على واتساب خلال يوم عمل.</p>
+          </div>
+          <p class="form-error" hidden data-i18n="f.error">مش قادرين نبعت الطلب دلوقتي. جرّب تاني أو كلّمنا على واتساب.</p>
+        </form>
+
+        <form id="form-mentor" class="form" hidden novalidate>
+          <div class="field">
+            <label for="m-name" data-i18n="f.name">الاسم الكامل</label>
+            <input id="m-name" name="name" type="text" autocomplete="name" required data-i18n-ph="f.namePh" placeholder="الاسم الثلاثي">
+          </div>
+          <div class="field">
+            <label for="m-phone" data-i18n="f.phone">رقم الموبايل (واتساب)</label>
+            <input id="m-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" required placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="m-email" data-i18n="f.email">الإيميل</label>
+            <input id="m-email" name="email" type="email" autocomplete="email" dir="ltr" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="m-specialty" data-i18n="f.specialtyM">تخصصك</label>
+            <input id="m-specialty" name="specialty" type="text" required data-i18n-ph="f.specialtyMPh" placeholder="مثال: جراحة عامة">
+          </div>
+          <div class="field">
+            <label for="m-degree" data-i18n="f.degree">الدرجة</label>
+            <select id="m-degree" name="degree" required>
+              <option value="" data-i18n="f.choose">اختر</option>
+              <option value="specialist" data-i18n="degree.specialist">أخصائي</option>
+              <option value="consultant" data-i18n="degree.consultant">استشاري</option>
+              <option value="assistant-professor" data-i18n="degree.assistprof">أستاذ مساعد</option>
+              <option value="professor" data-i18n="degree.professor">أستاذ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m-place" data-i18n="f.place">مكان العمل</label>
+            <input id="m-place" name="workplace" type="text" required data-i18n-ph="f.placePh" placeholder="المستشفى أو العيادة والمدينة">
+          </div>
+          <div class="field field-full">
+            <label for="m-availability" data-i18n="f.availability">المتاح عندك</label>
+            <input id="m-availability" name="availability" type="text" data-i18n-ph="f.availabilityPh" placeholder="مثال: يومان أسبوعيًا، عصرًا">
+          </div>
+          <div class="field field-full">
+            <label for="m-notes" data-i18n="f.notes">ملاحظات (اختياري)</label>
+            <textarea id="m-notes" name="notes" rows="3" data-i18n-ph="f.notesPh" placeholder="أي حاجة تحب تقولها"></textarea>
+          </div>
+          <input type="hidden" name="type" value="mentor">
+          <input type="hidden" name="lang" value="ar">
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="f.submitM">ابعت الطلب</button>
+            <p class="form-note" data-i18n="f.noteM">بنتواصل معاك على واتساب لترتيب التفاصيل.</p>
+          </div>
+          <p class="form-error" hidden data-i18n="f.error">مش قادرين نبعت الطلب دلوقتي. جرّب تاني أو كلّمنا على واتساب.</p>
+        </form>
+
+        <div class="thanks" id="thanks" hidden>
+          <h3 data-i18n="thanks.title">وصلنا طلبك</h3>
+          <p data-i18n="thanks.body">هنراجعه ونكلمك على واتساب. لو مستعجل، كلّمنا على الرقم ده.</p>
+          <a class="btn btn-ghost" href="https://wa.me/201013195305" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+
+        <p class="trust" data-i18n="apply.trust">الإرشاد يتم تحت إشراف الطبيب ووفق سياسات المكان وموافقة المريض. mentoro تنظّم التواصل ولا تقدم علاجًا طبيًا.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer class="footer home-footer">
-<div class="container">
-<div class="footer-top">
-<div>
-<a class="footer-brand" href="index.html"><img alt="mentoro" class="brand-lockup" src="assets/mentoro-approved-lockup.png"/></a>
-<p class="footer-tagline">Connect. Observe. Learn.</p>
-</div>
-<div class="footer-col">
-<h4>Platform</h4>
-<a href="students.html">For Trainees</a>
-<a href="physicians.html">For Physicians</a>
-<a href="how-it-works.html">How It Works</a>
-</div>
-<div class="footer-col">
-<h4>Company</h4>
-<a href="about.html">About Us</a>
-<a href="about.html#faq">FAQ</a>
-<a href="about.html#contact">Contact</a>
-</div>
-<div class="footer-col">
-<h4>Get started</h4>
-<a href="https://mentoro-trainee.zite.so/" rel="noopener" target="_blank">Join as a Trainee</a>
-<a href="https://mentor-form.zite.so/" rel="noopener" target="_blank">Become a Mentor</a>
-</div>
-</div>
-<p class="footer-disclaimer">mentoro is a mentorship platform. It organizes and facilitates connections between trainees and physicians — it does not provide medical treatment, control clinical decisions, or replace formal medical education.</p>
-<div class="footer-bottom">
-<span>© 2026 mentoro. All rights reserved.</span>
-<span>Made for the medical community in Egypt.</span>
-</div>
-</div>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img class="footer-logo" src="assets/mentoro-approved-lockup.png" alt="mentoro" width="110" height="28">
+    <nav class="footer-links">
+      <a href="https://wa.me/201013195305" target="_blank" rel="noopener" data-i18n="footer.whatsapp">واتساب</a>
+      <a href="mailto:hello@mentoro-med.com" data-i18n="footer.email">راسلنا</a>
+      <a href="#apply" data-i18n="footer.apply">قدّم</a>
+    </nav>
+    <p class="footer-note" data-i18n="footer.note">© 2026 mentoro — إرشاد سريري للمجتمع الطبي في مصر.</p>
+  </div>
 </footer>
-<script src="script.js"></script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
+
+<script src="app.js"></script>
 </body>
 </html>
