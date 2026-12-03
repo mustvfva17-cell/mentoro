@@ -1,6 +1,6 @@
 /* mentoro — single page: language switch, form tabs, submit */
 
-var ENDPOINT = ""; /* Google Apps Script web app URL, set when the sheet is wired */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbycf1XW6BYfiLRY88QoCDlCQSuUa4Vmu6sUc1WlGC4IOFBurOB2GmfKOK3_kfc11yri/exec";
 
 var I18N = {
   ar: {
