@@ -304,8 +304,18 @@ document.addEventListener("DOMContentLoaded", function () {
       button.disabled = true;
       button.textContent = lang === "ar" ? "جاري الإرسال…" : "Sending…";
 
-      fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: data })
-        .then(function () {
+      /* The endpoint answers with a readable 2xx and {"ok":true}. Anything else - a
+         network failure, a non-2xx, or ok:false - is a failure, and the visitor must
+         see it and be offered WhatsApp instead of a false "we received your request". */
+      fetch(ENDPOINT, { method: "POST", mode: "cors", body: data })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(function (body) {
+          var parsed = null;
+          try { parsed = JSON.parse(body); } catch (err) { parsed = null; }
+          if (parsed && parsed.ok === false) throw new Error("endpoint rejected the submission");
           form.hidden = true;
           if (thanks) thanks.hidden = false;
           if (thanks) thanks.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -314,6 +324,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (errorEl) {
             errorEl.innerHTML = t("f.error") + ' <a href="https://wa.me/201551052733">WhatsApp</a>';
             errorEl.hidden = false;
+            errorEl.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         })
         .finally(function () {
