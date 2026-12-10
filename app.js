@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!ENDPOINT) {
         /* endpoint not wired yet: never pretend it was sent */
         if (errorEl) {
-          errorEl.innerHTML = t("f.error") + ' <a href="https://wa.me/201013195305">WhatsApp</a>';
+          errorEl.innerHTML = t("f.error") + ' <a href="https://wa.me/201551052733">WhatsApp</a>';
           errorEl.hidden = false;
         }
         return;
@@ -312,7 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch(function () {
           if (errorEl) {
-            errorEl.innerHTML = t("f.error") + ' <a href="https://wa.me/201013195305">WhatsApp</a>';
+            errorEl.innerHTML = t("f.error") + ' <a href="https://wa.me/201551052733">WhatsApp</a>';
             errorEl.hidden = false;
           }
         })
