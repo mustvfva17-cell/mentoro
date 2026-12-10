@@ -1,6 +1,6 @@
 /* mentoro — single page: language switch, form tabs, submit */
 
-var ENDPOINT = "https://script.google.com/macros/s/AKfycbycf1XW6BYfiLRY88QoCDlCQSuUa4Vmu6sUc1WlGC4IOFBurOB2GmfKOK3_kfc11yri/exec";
+var ENDPOINT = "https://lyrptruumedvrqaufmbu.supabase.co/functions/v1/mentoro-intake";
 
 var I18N = {
   ar: {
