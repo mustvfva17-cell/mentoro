@@ -2,6 +2,39 @@
 
 var ENDPOINT = "https://lyrptruumedvrqaufmbu.supabase.co/functions/v1/mentoro-intake";
 
+/* City / area per governorate. The list is the one the portal keeps for training places
+   (public.training_places in the platform repo), in the same order, so a place picked here
+   is spelled the way the portal spells it. A governorate with no list gets a text box. */
+var CITIES = {
+  "cairo": ["مدينة نصر", "المعادي", "حلوان", "مصر الجديدة", "شبرا", "القاهرة الجديدة"],
+  "giza": ["6 أكتوبر", "الشيخ زايد", "الحوامدية", "البدرشين"],
+  "alexandria": ["برج العرب", "العامرية"],
+  "dakahlia": ["المنصورة", "ميت غمر", "طلخا", "دكرنس", "بلقاس"],
+  "gharbia": ["المحلة الكبرى", "طنطا", "كفر الزيات", "زفتى", "سمنود", "بسيون"],
+  "monufia": ["شبين الكوم", "منوف", "أشمون", "قويسنا", "السادات"],
+  "sharqia": ["الزقازيق", "بلبيس", "منيا القمح", "العاشر من رمضان", "أبو حماد"],
+  "qalyubia": ["بنها", "شبين القناطر", "قليوب", "الخانكة"],
+  "beheira": ["دمنهور", "كفر الدوار", "رشيد", "إيتاي البارود"],
+  "kafrelsheikh": ["كفر الشيخ", "دسوق", "فوه", "بلطيم"],
+  "damietta": ["دمياط", "رأس البر", "فارسكور"],
+  "portsaid": [],
+  "ismailia": ["الإسماعيلية", "فايد", "القنطرة"],
+  "suez": [],
+  "benisuef": ["بني سويف", "الواسطى", "ناصر"],
+  "fayoum": ["الفيوم", "سنورس", "إطسا"],
+  "minya": ["المنيا", "ملوي", "سمالوط", "بني مزار"],
+  "assiut": ["أسيوط", "أبنوب", "ديروط", "منفلوط"],
+  "sohag": ["سوهاج", "طهطا", "جرجا", "أخميم"],
+  "qena": ["قنا", "نجع حمادي", "قفط"],
+  "luxor": ["الأقصر", "إسنا", "أرمنت"],
+  "aswan": ["أسوان", "كوم أمبو", "إدفو"],
+  "redsea": ["الغردقة", "سفاجا", "القصير", "مرسى علم"],
+  "newvalley": ["الخارجة", "الداخلة", "الفرافرة"],
+  "matrouh": ["مرسى مطروح", "الحمام", "سيوة"],
+  "north-sinai": ["العريش", "بئر العبد", "الشيخ زويد"],
+  "south-sinai": ["شرم الشيخ", "دهب", "نويبع", "الطور"]
+};
+
 var I18N = {
   ar: {
     "nav.cta": "قدّم الآن",
@@ -47,6 +80,8 @@ var I18N = {
     "f.availability": "المتاح عندك",
     "f.availabilityPh": "مثال: يومان أسبوعيًا، عصرًا",
     "f.governorate": "المحافظة",
+    "f.city": "المدينة / المنطقة (اختياري)",
+    "f.cityChoose": "اختر المدينة أو المنطقة",
     "f.notes": "ملاحظات (اختياري)",
     "f.notesPh": "أي حاجة تحب تقولها",
     "f.choose": "اختر",
@@ -152,6 +187,8 @@ var I18N = {
     "f.availability": "Your availability",
     "f.availabilityPh": "e.g. two days a week, afternoons",
     "f.governorate": "Governorate",
+    "f.city": "City / area (optional)",
+    "f.cityChoose": "Select the city or area",
     "f.notes": "Notes (optional)",
     "f.notesPh": "Anything you would like to add",
     "f.choose": "Select",
@@ -221,6 +258,36 @@ function t(key) {
   return (I18N[lang] && I18N[lang][key]) || (I18N.ar[key] || key);
 }
 
+/* The city choices follow the governorate. Nothing is picked for the visitor, the field stays
+   optional, and a governorate the portal has no city list for shows no city field at all. */
+function renderCity(keep) {
+  var govEl = document.getElementById("t-governorate");
+  var sel = document.getElementById("t-city");
+  var field = document.getElementById("t-city-field");
+  if (!govEl || !sel || !field) return;
+
+  var gov = govEl.value;
+  var list = Object.prototype.hasOwnProperty.call(CITIES, gov) ? CITIES[gov] : null;
+
+  if (!list || !list.length) {
+    field.hidden = true;
+    sel.disabled = true;
+    sel.innerHTML = "";
+    return;
+  }
+
+  var previous = keep === undefined ? sel.value : keep;
+  field.hidden = false;
+  sel.disabled = false;
+  sel.innerHTML = "";
+  sel.appendChild(new Option(t("f.cityChoose"), ""));
+  list.forEach(function (name) {
+    var option = new Option(name, name);
+    if (name === previous) option.selected = true;
+    sel.appendChild(option);
+  });
+}
+
 function applyLang(next) {
   lang = next;
   var root = document.documentElement;
@@ -240,6 +307,9 @@ function applyLang(next) {
   var toggle = document.getElementById("langToggle");
   if (toggle) toggle.textContent = lang === "ar" ? "EN" : "ع";
 
+  /* the city choices are built from translated labels, so they are rebuilt on a language switch */
+  renderCity();
+
   try { localStorage.setItem("mentoro-lang", lang); } catch (e) {}
 }
 
@@ -255,6 +325,17 @@ document.addEventListener("DOMContentLoaded", function () {
     toggle.addEventListener("click", function () {
       applyLang(lang === "ar" ? "en" : "ar");
     });
+  }
+
+  /* governorate -> city */
+  var govSelect = document.getElementById("t-governorate");
+  if (govSelect) {
+    govSelect.addEventListener("change", function () {
+      var citySelect = document.getElementById("t-city");
+      if (citySelect) citySelect.value = "";
+      renderCity("");
+    });
+    renderCity();
   }
 
   /* tabs */
