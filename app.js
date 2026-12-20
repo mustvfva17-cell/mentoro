@@ -4,7 +4,7 @@ var ENDPOINT = "https://lyrptruumedvrqaufmbu.supabase.co/functions/v1/mentoro-in
 
 /* City / area per governorate. The list is the one the portal keeps for training places
    (public.training_places in the platform repo), in the same order, so a place picked here
-   is spelled the way the portal spells it. A governorate with no list gets a text box. */
+   is spelled the way the portal spells it. A governorate with no list shows no city field. */
 var CITIES = {
   "cairo": ["مدينة نصر", "المعادي", "حلوان", "مصر الجديدة", "شبرا", "القاهرة الجديدة"],
   "giza": ["6 أكتوبر", "الشيخ زايد", "الحوامدية", "البدرشين"],
@@ -80,6 +80,13 @@ var I18N = {
     "f.availability": "المتاح عندك",
     "f.availabilityPh": "مثال: يومان أسبوعيًا، عصرًا",
     "f.governorate": "المحافظة",
+    "f.year": "السنة الدراسية (اختياري)",
+    "f.yearChoose": "اختر السنة",
+    "year.first": "السنة الأولى",
+    "year.second": "السنة الثانية",
+    "year.third": "السنة الثالثة",
+    "year.fourth": "السنة الرابعة",
+    "year.fifth": "السنة الخامسة",
     "f.city": "المدينة / المنطقة (اختياري)",
     "f.cityChoose": "اختر المدينة أو المنطقة",
     "f.notes": "ملاحظات (اختياري)",
@@ -187,6 +194,13 @@ var I18N = {
     "f.availability": "Your availability",
     "f.availabilityPh": "e.g. two days a week, afternoons",
     "f.governorate": "Governorate",
+    "f.year": "Academic year (optional)",
+    "f.yearChoose": "Select the year",
+    "year.first": "First year",
+    "year.second": "Second year",
+    "year.third": "Third year",
+    "year.fourth": "Fourth year",
+    "year.fifth": "Fifth year",
     "f.city": "City / area (optional)",
     "f.cityChoose": "Select the city or area",
     "f.notes": "Notes (optional)",
@@ -258,6 +272,19 @@ function t(key) {
   return (I18N[lang] && I18N[lang][key]) || (I18N.ar[key] || key);
 }
 
+/* Which academic year, asked only of a medical student. Any other stage hides it and clears it,
+   so a submission never carries a year that does not belong to the stage. */
+function renderYear() {
+  var stageEl = document.getElementById("t-stage");
+  var field = document.getElementById("t-year-field");
+  var sel = document.getElementById("t-year");
+  if (!stageEl || !field || !sel) return;
+  var isStudent = stageEl.value === "student";
+  field.hidden = !isStudent;
+  sel.disabled = !isStudent;
+  if (!isStudent) sel.value = "";
+}
+
 /* The city choices follow the governorate. Nothing is picked for the visitor, the field stays
    optional, and a governorate the portal has no city list for shows no city field at all. */
 function renderCity(keep) {
@@ -325,6 +352,15 @@ document.addEventListener("DOMContentLoaded", function () {
     toggle.addEventListener("click", function () {
       applyLang(lang === "ar" ? "en" : "ar");
     });
+  }
+
+  /* stage -> academic year */
+  var stageSelect = document.getElementById("t-stage");
+  if (stageSelect) {
+    stageSelect.addEventListener("change", function () {
+      renderYear();
+    });
+    renderYear();
   }
 
   /* governorate -> city */
