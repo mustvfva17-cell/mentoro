@@ -204,12 +204,9 @@
               <option value="matrouh" data-i18n="gov.matrouh">مطروح</option>
             </select>
           </div>
-          <div class="field" id="t-city-field">
-            <label for="t-city" id="t-city-label" data-i18n="f.city">المدينة / المنطقة (اختياري)</label>
-            <select id="t-city" name="city" disabled>
-              <option value="" data-i18n="f.cityFirst">اختر المحافظة الأول</option>
-            </select>
-            <input id="t-city-text" name="city" type="text" hidden data-i18n-ph="f.cityPh" placeholder="مثال: الشرق">
+          <div class="field" id="t-city-field" hidden>
+            <label for="t-city" data-i18n="f.city">المدينة / المنطقة (اختياري)</label>
+            <select id="t-city" name="city" disabled></select>
           </div>
           <div class="field field-full">
             <label for="t-notes" data-i18n="f.notes">ملاحظات (اختياري)</label>

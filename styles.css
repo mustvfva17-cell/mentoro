@@ -167,7 +167,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: .7rem .8rem; min-height: 48px; width: 100%;
 }
 .field textarea { min-height: 84px; resize: vertical; }
-.field select:disabled { color: var(--muted); opacity: 1; }
 .field input[dir="ltr"] { text-align: left; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--ink); background: var(--surface);

@@ -81,9 +81,7 @@ var I18N = {
     "f.availabilityPh": "مثال: يومان أسبوعيًا، عصرًا",
     "f.governorate": "المحافظة",
     "f.city": "المدينة / المنطقة (اختياري)",
-    "f.cityFirst": "اختر المحافظة الأول",
     "f.cityChoose": "اختر المدينة أو المنطقة",
-    "f.cityPh": "مثال: الشرق",
     "f.notes": "ملاحظات (اختياري)",
     "f.notesPh": "أي حاجة تحب تقولها",
     "f.choose": "اختر",
@@ -190,9 +188,7 @@ var I18N = {
     "f.availabilityPh": "e.g. two days a week, afternoons",
     "f.governorate": "Governorate",
     "f.city": "City / area (optional)",
-    "f.cityFirst": "Select the governorate first",
     "f.cityChoose": "Select the city or area",
-    "f.cityPh": "e.g. El Sharq",
     "f.notes": "Notes (optional)",
     "f.notesPh": "Anything you would like to add",
     "f.choose": "Select",
@@ -263,39 +259,25 @@ function t(key) {
 }
 
 /* The city choices follow the governorate. Nothing is picked for the visitor, the field stays
-   optional, and a governorate the portal has no city list for gets a text box rather than a
-   dropdown with nothing in it. */
+   optional, and a governorate the portal has no city list for shows no city field at all. */
 function renderCity(keep) {
   var govEl = document.getElementById("t-governorate");
   var sel = document.getElementById("t-city");
-  var txt = document.getElementById("t-city-text");
-  if (!govEl || !sel || !txt) return;
-  var label = document.getElementById("t-city-label");
+  var field = document.getElementById("t-city-field");
+  if (!govEl || !sel || !field) return;
+
   var gov = govEl.value;
   var list = Object.prototype.hasOwnProperty.call(CITIES, gov) ? CITIES[gov] : null;
 
-  if (!gov) {
-    sel.hidden = false;
+  if (!list || !list.length) {
+    field.hidden = true;
     sel.disabled = true;
     sel.innerHTML = "";
-    sel.appendChild(new Option(t("f.cityFirst"), ""));
-    txt.hidden = true;
-    txt.disabled = true;
-    if (label) label.setAttribute("for", "t-city");
-    return;
-  }
-
-  if (!list || !list.length) {
-    sel.hidden = true;
-    sel.disabled = true;
-    txt.hidden = false;
-    txt.disabled = false;
-    if (label) label.setAttribute("for", "t-city-text");
     return;
   }
 
   var previous = keep === undefined ? sel.value : keep;
-  sel.hidden = false;
+  field.hidden = false;
   sel.disabled = false;
   sel.innerHTML = "";
   sel.appendChild(new Option(t("f.cityChoose"), ""));
@@ -304,9 +286,6 @@ function renderCity(keep) {
     if (name === previous) option.selected = true;
     sel.appendChild(option);
   });
-  txt.hidden = true;
-  txt.disabled = true;
-  if (label) label.setAttribute("for", "t-city");
 }
 
 function applyLang(next) {
@@ -353,9 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (govSelect) {
     govSelect.addEventListener("change", function () {
       var citySelect = document.getElementById("t-city");
-      var cityText = document.getElementById("t-city-text");
       if (citySelect) citySelect.value = "";
-      if (cityText) cityText.value = "";
       renderCity("");
     });
     renderCity();
