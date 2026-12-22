@@ -215,3 +215,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- mentors: gallery ---------- */
+/* One portrait per doctor, printed-plate style: no card chrome, a short red rule under the
+   name, and the two approved lines set small and quiet beneath it. Phone first. */
+#mentors .section-title { font-family: var(--font-display); letter-spacing: -.01em; }
+#mentors .section-title::after { content: ""; display: block; width: 46px; height: 2px; background: var(--red); margin: .85rem 0 0; }
+.mentors--gallery { display: grid; grid-template-columns: 1fr; gap: 1.7rem; margin-top: 1.9rem; }
+.mentors--gallery .mentor { display: block; background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.mentors--gallery .mentor img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; border-radius: 3px; background: #EDEAE3; }
+.mentors--gallery .mentor-body { padding: .9rem 0 0; }
+.mentors--gallery .mentor h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; letter-spacing: -.005em; }
+.mentors--gallery .mentor p { margin-top: .35rem; font-size: .84rem; line-height: 1.5; color: var(--muted); }
+.mentors--gallery .mentor p br { display: none; }
+.mentors--gallery .mentor p span { display: block; }
+.mentors--gallery .mentor p span:first-child { color: var(--ink-soft); font-weight: 600; font-size: .88rem; }
+@media (min-width: 700px) {
+  .mentors--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.9rem 1.4rem; }
+}
+@media (min-width: 980px) {
+  .mentors--gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.5rem; }
+}
